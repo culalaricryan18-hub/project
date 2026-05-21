@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife | Health & Fitness</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#f5f7fa;
+            color:#333;
+        }
+
+        /* HEADER */
+        header{
+            height:100vh;
+            background:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+            url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop');
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            color:white;
+            padding:20px;
+        }
+
+        header h1{
+            font-size:4rem;
+            margin-bottom:15px;
+            animation:fadeIn 1.2s ease;
+        }
+
+        header p{
+            max-width:700px;
+            font-size:1.2rem;
+            margin-bottom:25px;
+            line-height:1.7;
+            animation:fadeIn 1.5s ease;
+        }
+
+        .btn{
+            background:#ff9800;
+            color:white;
+            padding:14px 35px;
+            border-radius:30px;
+            text-decoration:none;
+            font-weight:600;
+            transition:0.3s;
+            animation:fadeIn 1.8s ease;
+        }
+
+        .btn:hover{
+            background:#e68900;
+            transform:scale(1.05);
+        }
+
+        /* NAVIGATION */
+        nav{
+            position:sticky;
+            top:0;
+            z-index:1000;
+            background:#0f172a;
+            display:flex;
+            justify-content:center;
+            padding:18px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 18px;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:#ff9800;
+        }
+
+        /* SECTION */
+        section{
+            padding:80px 10%;
+        }
+
+        .section-title{
+            text-align:center;
+            margin-bottom:50px;
+        }
+
+        .section-title h2{
+            font-size:2.5rem;
+            color:#0f172a;
+            margin-bottom:10px;
+        }
+
+        .section-title p{
+            color:#666;
+        }
+
+        /* CARDS */
+        .card-container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.08);
+            transition:0.4s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .card h3{
+            color:#16a34a;
+            margin-bottom:15px;
+        }
+
+        .card ul{
+            line-height:2;
+        }
+
+        /* BMI */
+        .bmi-box{
+            max-width:500px;
+            margin:auto;
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.08);
+            text-align:center;
+        }
+
+        .bmi-box input{
+            width:100%;
+            padding:15px;
+            margin:10px 0;
+            border:1px solid #ddd;
+            border-radius:10px;
+            font-size:16px;
+        }
+
+        .bmi-box button{
+            width:100%;
+            padding:15px;
+            border:none;
+            background:#16a34a;
+            color:white;
+            border-radius:10px;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .bmi-box button:hover{
+            background:#15803d;
+        }
+
+        #result{
+            margin-top:20px;
+            font-size:20px;
+            font-weight:bold;
+            color:#0f172a;
+        }
+
+        /* VIDEO */
+        .video-container{
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        iframe{
+            width:100%;
+            height:500px;
+            border:none;
+        }
+
+        /* FOOTER */
+        footer{
+            background:#0f172a;
+            color:white;
+            text-align:center;
+            padding:25px;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @media(max-width:768px){
+            header h1{
+                font-size:2.5rem;
+            }
+
+            header p{
+                font-size:1rem;
+            }
+
+            nav{
+                flex-wrap:wrap;
+            }
+
+            nav a{
+                margin:10px;
+            }
+
+            iframe{
+                height:250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header>
+        <h1>Elevate Your Body & Mind</h1>
+        <p>
+            Start your journey to a healthier lifestyle with effective workouts,
+            healthy diet tips, and fitness guidance.
+        </p>
+        <a href="#exercise" class="btn">Get Started</a>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#about">About</a>
+        <a href="#exercise">Exercise</a>
+        <a href="#diet">Diet Tips</a>
+        <a href="#bmi">BMI Calculator</a>
+        <a href="#video">Workout Video</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+        <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="section-title">
+            <h2>About Us</h2>
+            <p>Learn more about our mission and healthy lifestyle goals.</p>
+        </div>
+
+        <div class="card-container">
+            <div class="card">
+                <h3>Who We Are</h3>
+                <p>
+                    FitLife is a modern health and fitness platform dedicated to helping
+                    people achieve a healthier and more active lifestyle.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Our Mission</h3>
+                <p>
+                    We inspire people to stay active, eat healthy, and improve their
+                    physical and mental well-being every day.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Why Choose Us</h3>
+                <p>
+                    We provide simple fitness routines, nutrition guidance, and tools
+                    that are easy for everyone to follow.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXERCISE SECTION -->
+    <section id="exercise">
+        <div class="section-title">
+            <h2>Exercise Routine</h2>
+            <p>Daily workouts to improve your strength and fitness.</p>
+        </div>
+
+        <div class="card-container">
+            <div class="card">
+                <h3>Morning Cardio</h3>
+                <ul>
+                    <li>20 mins Jogging</li>
+                    <li>10 mins Jump Rope</li>
+                    <li>Stretching Exercises</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Strength Training</h3>
+                <ul>
+                    <li>Push-ups - 15 reps</li>
+                    <li>Squats - 20 reps</li>
+                    <li>Plank - 1 minute</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Healthy Lifestyle</h3>
+                <ul>
+                    <li>Sleep 7-8 hours</li>
+                    <li>Drink more water</li>
+                    <li>Stay physically active</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIET SECTION -->
+    <section id="diet">
+        <div class="section-title">
+            <h2>Healthy Diet Tips</h2>
+            <p>Simple habits for a healthier body.</p>
+        </div>
+
+        <div class="card-container">
+            <div class="card">
+                <h3>Eat Healthy</h3>
+                <ul>
+                    <li>Eat fruits and vegetables</li>
+                    <li>Choose whole grains</li>
+                    <li>Reduce junk food</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Hydration</h3>
+                <ul>
+                    <li>Drink 8 glasses of water</li>
+                    <li>Avoid sugary drinks</li>
+                    <li>Stay refreshed daily</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Balanced Meals</h3>
+                <ul>
+                    <li>Include protein</li>
+                    <li>Never skip breakfast</li>
+                    <li>Eat on time</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- BMI CALCULATOR -->
+    <section id="bmi">
+        <div class="section-title">
+            <h2>BMI Calculator</h2>
+            <p>Check your Body Mass Index instantly.</p>
+        </div>
+
+        <div class="bmi-box">
+            <input type="number" id="weight" placeholder="Enter Weight (kg)">
+            <input type="number" id="height" placeholder="Enter Height (m)">
+            <button onclick="calculateBMI()">Calculate BMI</button>
+
+            <div id="result"></div>
+        </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section id="video">
+        <div class="section-title">
+            <h2>Workout Video</h2>
+            <p>Follow this workout routine to stay fit.</p>
+        </div>
+
+        <div class="video-container">
+           <iframe 
+    width="100%" 
+    height="500"
+    src="https://www.youtube.com/embed/5ARgeR1rMTo?rel=0"
+    title="Workout Video"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+           </iframe>
+        </div>
+    </section>
+
+        <!-- GALLERY SECTION -->
+    <section id="gallery">
+        <div class="section-title">
+            <h2>Fitness Gallery</h2>
+            <p>Moments from healthy and active lifestyles.</p>
+        </div>
+
+        <div class="card-container">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop" width="100%" style="border-radius:15px;">
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop" width="100%" style="border-radius:15px;">
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?q=80&w=800&auto=format&fit=crop" width="100%" style="border-radius:15px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>Get in touch for more fitness tips and guidance.</p>
+        </div>
+
+        <div class="bmi-box">
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Your Email">
+            <input type="text" placeholder="Your Message">
+            <button>Send Message</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 FitLife | Health and Fitness Website</p>
+    </footer>
+
+    <script>
+        function calculateBMI(){
+            let weight = document.getElementById("weight").value;
+            let height = document.getElementById("height").value;
+
+            if(weight === "" || height === ""){
+                document.getElementById("result").innerHTML =
+                "Please enter your weight and height.";
+                return;
+            }
+
+            let bmi = weight / (height * height);
+            let category = "";
+
+            if(bmi < 18.5){
+                category = "Underweight";
+            }
+            else if(bmi < 24.9){
+                category = "Normal Weight";
+            }
+            else if(bmi < 29.9){
+                category = "Overweight";
+            }
+            else{
+                category = "Obese";
+            }
+
+            document.getElementById("result").innerHTML =
+            `Your BMI is ${bmi.toFixed(2)} (${category})`;
+        }
+    </script>
+
+</body>
+</html>
